@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastric Physiology Assessment - Advanced Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+  --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+  --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+  --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+  --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+  --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+  --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+  --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-family-serif: "Crimson Text", Georgia, serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Academic Color Palette */
+:root {
+  --color-navy: #1e3a8a;
+  --color-gold: #d97706;
+  --color-forest: #15803d;
+  --color-burgundy: #991b1b;
+  --color-charcoal: #374151;
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Academic Typography */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+  font-family: var(--font-family-serif);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+  color: var(--color-navy);
+}
+h2 {
+  font-size: var(--font-size-3xl);
+  color: var(--color-navy);
+}
+h3 {
+  font-size: var(--font-size-2xl);
+}
+h4 {
+  font-size: var(--font-size-xl);
+}
+
+.academic-title {
+  text-align: center;
+  margin-bottom: var(--space-32);
+  border-bottom: 2px solid var(--color-gold);
+  padding-bottom: var(--space-16);
+}
+
+.academic-subtitle {
+  color: var(--color-text-secondary);
+  font-style: italic;
+  margin-top: var(--space-8);
+}
+
+/* Professional Card Design */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__body {
+  padding: var(--space-24);
+}
+
+.card__header,
+.card__footer {
+  padding: var(--space-24);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--navy {
+  background: var(--color-navy);
+  color: white;
+}
+
+.btn--navy:hover {
+  background: #1e40af;
+}
+
+.btn--gold {
+  background: var(--color-gold);
+  color: white;
+}
+
+.btn--gold:hover {
+  background: #b45309;
+}
+
+.btn--outline {
+  background: transparent;
+  border: 2px solid var(--color-navy);
+  color: var(--color-navy);
+}
+
+.btn--outline:hover {
+  background: var(--color-navy);
+  color: white;
+}
+
+.btn--lg {
+  padding: var(--space-16) var(--space-32);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Screen Management */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: var(--space-32) var(--space-16);
+}
+
+.screen.active {
+  display: block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-16);
+}
+
+/* Introduction Screen */
+.methodology-section {
+  background: var(--color-bg-1);
+  border-left: 4px solid var(--color-navy);
+  padding: var(--space-24);
+  margin: var(--space-24) 0;
+  border-radius: 0 var(--radius-base) var(--radius-base) 0;
+}
+
+.formula-grid {
+  display: grid;
+  gap: var(--space-16);
+  margin: var(--space-24) 0;
+}
+
+.formula-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-20);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  word-break: break-word;
+}
+
+.formula-title {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-8);
+  font-family: var(--font-family-base);
+}
+
+/* Question Screen */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-16);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-navy), var(--color-gold));
+  border-radius: var(--radius-full);
+  transition: width var(--duration-normal) var(--ease-standard);
+  width: 0%;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-24);
+  font-weight: var(--font-weight-medium);
+}
+
+.topic-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-navy), var(--color-teal-700));
+  color: white;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-16);
+}
+
+.question-section {
+  margin-bottom: var(--space-32);
+}
+
+.options-container {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-20);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-base);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  background-color: var(--color-surface);
+}
+
+.option:hover {
+  border-color: var(--color-navy);
+  background-color: var(--color-bg-1);
+}
+
+.option.selected {
+  border-color: var(--color-navy);
+  background-color: var(--color-bg-1);
+  box-shadow: var(--shadow-sm);
+}
+
+.option input[type="radio"] {
+  margin-right: var(--space-12);
+  margin-top: var(--space-2);
+  flex-shrink: 0;
+  accent-color: var(--color-navy);
+}
+
+.option-letter {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+  margin-right: var(--space-8);
+  flex-shrink: 0;
+}
+
+.certainty-section {
+  margin-bottom: var(--space-24);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-border);
+}
+
+.certainty-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-12);
+}
+
+.certainty-option {
+  position: relative;
+}
+
+.certainty-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.certainty-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-16);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-base);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.certainty-label:hover {
+  border-color: var(--color-gold);
+  background-color: var(--color-bg-2);
+}
+
+.certainty-option input[type="radio"]:checked + .certainty-label {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold);
+  color: white;
+}
+
+.certainty-percent {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-4);
+}
+
+.certainty-desc {
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.navigation-buttons .btn {
+  flex: 1;
+}
+
+/* Results Screen */
+.results-header {
+  text-align: center;
+  margin-bottom: var(--space-40);
+}
+
+.results-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-20);
+  margin: var(--space-32) 0;
+}
+
+.metric-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-20);
+  text-align: center;
+  transition: transform var(--duration-fast);
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-value {
+  display: block;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-8);
+}
+
+.metric-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Chart Container */
+.chart-section {
+  margin: var(--space-48) 0;
+  text-align: center;
+}
+
+.chart-container {
+  position: relative;
+  height: 500px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-24);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Analysis Section */
+.analysis-section {
+  background: var(--color-bg-1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  margin: var(--space-32) 0;
+}
+
+.analysis-title {
+  color: var(--color-navy);
+  margin-bottom: var(--space-24);
+  text-align: center;
+}
+
+.interpretation-grid {
+  display: grid;
+  gap: var(--space-20);
+  margin-top: var(--space-24);
+}
+
+.interpretation-item {
+  background: var(--color-surface);
+  padding: var(--space-20);
+  border-radius: var(--radius-base);
+  border-left: 4px solid var(--color-gold);
+}
+
+.interpretation-title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-8);
+}
+
+/* Download Section */
+.download-section {
+  text-align: center;
+  margin: var(--space-48) 0;
+  padding: var(--space-32);
+  background: linear-gradient(135deg, var(--color-navy), var(--color-teal-700));
+  color: white;
+  border-radius: var(--radius-lg);
+}
+
+.download-section h3 {
+  color: white;
+  margin-bottom: var(--space-16);
+}
+
+/* Question Results */
+.detailed-results {
+  margin-top: var(--space-40);
+}
+
+.result-item {
+  margin-bottom: var(--space-24);
+  padding: var(--space-24);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.result-item.correct {
+  border-color: var(--color-success);
+  background-color: rgba(var(--color-success-rgb), 0.05);
+}
+
+.result-item.incorrect {
+  border-color: var(--color-error);
+  background-color: rgba(var(--color-error-rgb), 0.05);
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-16);
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.result-question {
+  font-weight: var(--font-weight-semibold);
+  flex: 1;
+  min-width: 200px;
+}
+
+.result-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.result-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.result-icon.correct {
+  background-color: var(--color-success);
+  color: white;
+}
+
+.result-icon.incorrect {
+  background-color: var(--color-error);
+  color: white;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.status--success {
+  background-color: rgba(var(--color-success-rgb), var(--status-bg-opacity));
+  color: var(--color-success);
+  border: 1px solid rgba(var(--color-success-rgb), var(--status-border-opacity));
+}
+
+.status--error {
+  background-color: rgba(var(--color-error-rgb), var(--status-bg-opacity));
+  color: var(--color-error);
+  border: 1px solid rgba(var(--color-error-rgb), var(--status-border-opacity));
+}
+
+.result-details {
+  display: grid;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+  font-size: var(--font-size-sm);
+}
+
+.result-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-detail-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.result-detail-value {
+  font-weight: var(--font-weight-semibold);
+}
+
+.result-explanation {
+  padding: var(--space-20);
+  background-color: var(--color-bg-2);
+  border-radius: var(--radius-sm);
+  margin-top: var(--space-16);
+  border-left: 4px solid var(--color-gold);
+}
+
+.result-explanation-title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy);
+  margin-bottom: var(--space-8);
+  font-size: var(--font-size-sm);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .results-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .certainty-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .navigation-buttons {
+    flex-direction: column;
+  }
+  
+  .chart-container {
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .results-summary-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .certainty-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Academic styling additions */
+.methodology-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-20);
+  margin: var(--space-32) 0;
+}
+
+.academic-note {
+  font-style: italic;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin: var(--space-16) 0;
+}
+
+.hidden {
+  display: none !important;
+}
+    </style>
+</head>
+<body>
+    <!-- Introduction Screen -->
+    <div id="intro-screen" class="screen active">
+        <div class="container">
+            <div class="card">
+                <div class="card__header">
+                    <div class="academic-title">
+                        <h1>Gastric Physiology Assessment</h1>
+                        <div class="academic-subtitle">Advanced Metacognitive Analytics Platform</div>
+                    </div>
+                </div>
+                <div class="card__body">
+                    <div class="methodology-section">
+                        <h3>Research Methodology</h3>
+                        <p>This assessment evaluates both knowledge accuracy and metacognitive awareness through advanced analytics. The following indices will be calculated from your responses:</p>
+                        
+                        <div class="methodology-grid">
+                            <div class="formula-box">
+                                <div class="formula-title">Certainty Index (CI)</div>
+                                CI = [n(100%) + (n(75%) × 0.75) + (n(50%) × 0.50) + (n(25%) × 0.25) + n(0%) × 0] / n(total questions) × 100
+                            </div>
+                            
+                            <div class="formula-box">
+                                <div class="formula-title">Overestimation Index (OI)</div>
+                                OI = [4×n("100%/wrong") + 3×n("75%/wrong") + 2×n("50%/wrong") + 1×n("25%/wrong")] / [n(total questions) × 4] × 100
+                            </div>
+                            
+                            <div class="formula-box">
+                                <div class="formula-title">Underestimation Index (UI)</div>
+                                UI = [4×n("0%/correct") + 3×n("25%/correct") + 2×n("50%/correct") + 1×n("75%/correct")] / [n(total questions) × 4] × 100
+                            </div>
+                        </div>
+                        
+                        <div class="academic-note">
+                            <strong>Assessment Protocol:</strong> This instrument contains 5 validated gastric physiology questions. 
+                            For each question, select both your answer and confidence level (25%, 50%, 75%, or 100%).
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn--navy btn--lg btn--full-width" onclick="startTest()">
+                        Begin Assessment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Question Screen -->
+    <div id="question-screen" class="screen">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text">Question 1 of 5</div>
+            
+            <div class="card">
+                <div class="card__header">
+                    <div class="topic-badge" id="topic-badge">Gastric Acid Secretion</div>
+                    <h2 id="question-text">Question text will appear here</h2>
+                </div>
+                <div class="card__body">
+                    <div class="question-section">
+                        <h4>Select your answer:</h4>
+                        <div class="options-container" id="answer-options">
+                            <!-- Answer options will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <div class="certainty-section">
+                        <h4>Select your confidence level:</h4>
+                        <div class="certainty-container">
+                            <div class="certainty-option">
+                                <input type="radio" id="cert25" name="certainty" value="25">
+                                <label for="cert25" class="certainty-label">
+                                    <span class="certainty-percent">25%</span>
+                                    <span class="certainty-desc">Uncertain</span>
+                                </label>
+                            </div>
+                            <div class="certainty-option">
+                                <input type="radio" id="cert50" name="certainty" value="50">
+                                <label for="cert50" class="certainty-label">
+                                    <span class="certainty-percent">50%</span>
+                                    <span class="certainty-desc">Somewhat sure</span>
+                                </label>
+                            </div>
+                            <div class="certainty-option">
+                                <input type="radio" id="cert75" name="certainty" value="75">
+                                <label for="cert75" class="certainty-label">
+                                    <span class="certainty-percent">75%</span>
+                                    <span class="certainty-desc">Quite sure</span>
+                                </label>
+                            </div>
+                            <div class="certainty-option">
+                                <input type="radio" id="cert100" name="certainty" value="100">
+                                <label for="cert100" class="certainty-label">
+                                    <span class="certainty-percent">100%</span>
+                                    <span class="certainty-desc">Completely sure</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card__footer">
+                    <div class="navigation-buttons">
+                        <button class="btn btn--outline" id="prev-btn" onclick="previousQuestion()" disabled>
+                            Previous
+                        </button>
+                        <button class="btn btn--primary" id="next-btn" onclick="nextQuestion()" disabled>
+                            Next
+                        </button>
+                        <button class="btn btn--gold btn--lg" id="submit-btn" onclick="submitTest()" style="display: none;">
+                            Submit Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="container">
+            <div class="results-header">
+                <h1>Assessment Results & Analysis</h1>
+                <div class="academic-subtitle">Comprehensive Metacognitive Performance Report</div>
+            </div>
+
+            <!-- Summary Metrics -->
+            <div class="results-summary-grid" id="summary-metrics">
+                <!-- Metrics will be populated here -->
+            </div>
+
+            <!-- Radar Chart -->
+            <div class="chart-section">
+                <h2>Metacognitive Performance Profile</h2>
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Analysis Section -->
+            <div class="analysis-section">
+                <h2 class="analysis-title">Clinical Interpretation</h2>
+                <div id="interpretation-content">
+                    <!-- Interpretation will be populated here -->
+                </div>
+            </div>
+
+            <!-- Download Section -->
+            <div class="download-section">
+                <h3>Export Results</h3>
+                <p>Download this complete HTML report for your records or academic portfolio.</p>
+                <button class="btn btn--gold btn--lg" onclick="downloadReport()">
+                    Download Complete Report
+                </button>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="detailed-results">
+                <h2>Question-by-Question Analysis</h2>
+                <div id="detailed-results-content">
+                    <!-- Detailed results will be populated here -->
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-48);">
+                <button class="btn btn--outline btn--lg" onclick="restartTest()">
+                    Retake Assessment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Question data
+        const questions = [
+            {
+                id: 1,
+                topic: "Gastric Acid Secretion",
+                question: "Which cells in the stomach are primarily responsible for secreting hydrochloric acid (HCl)?",
+                options: {
+                    A: "Chief cells",
+                    B: "Parietal cells", 
+                    C: "G cells",
+                    D: "D cells"
+                },
+                correct: "B",
+                explanation: "Parietal cells located in the corpus and fundus of the stomach contain H+/K+ ATPase pumps that secrete hydrochloric acid, creating the acidic environment necessary for digestion."
+            },
+            {
+                id: 2,
+                topic: "Gastric Motility Phases",
+                question: "The Migrating Motor Complex (MMC) during fasting consists of four phases. Which phase is characterized by high amplitude, regular contractions that clear luminal debris?",
+                options: {
+                    A: "Phase I",
+                    B: "Phase II",
+                    C: "Phase III",
+                    D: "Phase IV"
+                },
+                correct: "C", 
+                explanation: "Phase III of the MMC consists of high amplitude, regular contractions at 3 cycles per minute over 5-10 minutes that performs the housekeeping function of clearing indigested debris from the stomach."
+            },
+            {
+                id: 3,
+                topic: "Hormonal Regulation", 
+                question: "Which hormone is released from G cells in the gastric antrum and stimulates gastric acid secretion?",
+                options: {
+                    A: "Secretin",
+                    B: "Cholecystokinin (CCK)",
+                    C: "Gastrin",
+                    D: "Somatostatin"
+                },
+                correct: "C",
+                explanation: "Gastrin is secreted by G cells in the antrum in response to protein, vagal stimulation, and gastric distension. It stimulates parietal cells to secrete acid both directly and indirectly through histamine release."
+            },
+            {
+                id: 4,
+                topic: "Gastric Emptying",
+                question: "What is the approximate normal rate at which the stomach delivers calories to the small intestine during digestion?", 
+                options: {
+                    A: "0.5-1 kilocalories per minute",
+                    B: "1-4 kilocalories per minute",
+                    C: "5-8 kilocalories per minute", 
+                    D: "10-15 kilocalories per minute"
+                },
+                correct: "B",
+                explanation: "The gastric emptying rate is tightly regulated to distribute 1-4 kilocalories per minute to the proximal small bowel to allow for optimal absorption in the small intestine."
+            },
+            {
+                id: 5,
+                topic: "Gastric Phases",
+                question: "The cephalic phase of gastric secretion accounts for what percentage of total gastric acid production for a meal?",
+                options: {
+                    A: "10%",
+                    B: "30%",
+                    C: "60%", 
+                    D: "90%"
+                },
+                correct: "B",
+                explanation: "The cephalic phase, triggered by the sight, smell, or thought of food through vagal stimulation, accounts for about 30% of total gastric acid secretion, while the gastric phase accounts for 60% and intestinal phase for 10%."
+            }
+        ];
+
+        // Test state
+        let currentQuestion = 0;
+        let userAnswers = {};
+        let userCertainties = {};
+        let radarChart = null;
+
+        // Screen management
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Start test function
+        window.startTest = function() {
+            currentQuestion = 0;
+            userAnswers = {};
+            userCertainties = {};
+            showScreen('question-screen');
+            loadQuestion(currentQuestion);
+        }
+
+        // Navigate functions
+        window.previousQuestion = function() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion(currentQuestion);
+            }
+        }
+
+        window.nextQuestion = function() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion(currentQuestion);
+            }
+        }
+
+        window.submitTest = function() {
+            calculateAndShowResults();
+            showScreen('results-screen');
+        }
+
+        window.restartTest = function() {
+            currentQuestion = 0;
+            userAnswers = {};
+            userCertainties = {};
+            if (radarChart) {
+                radarChart.destroy();
+                radarChart = null;
+            }
+            showScreen('intro-screen');
+        }
+
+        // Load current question
+        function loadQuestion(index) {
+            const question = questions[index];
+            
+            // Update progress
+            const progressPercent = ((index + 1) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progressPercent + '%';
+            document.getElementById('progress-text').textContent = `Question ${index + 1} of ${questions.length}`;
+            
+            // Update question content
+            document.getElementById('topic-badge').textContent = question.topic;
+            document.getElementById('question-text').textContent = question.question;
+            
+            // Generate answer options
+            const optionsContainer = document.getElementById('answer-options');
+            optionsContainer.innerHTML = '';
+            
+            Object.entries(question.options).forEach(([letter, text]) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <input type="radio" id="answer${letter}" name="answer" value="${letter}">
+                    <span class="option-letter">${letter}.</span>
+                    <span class="option-text">${text}</span>
+                `;
+                optionDiv.addEventListener('click', () => selectAnswer(letter));
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Clear previous selections
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.querySelectorAll('input[name="certainty"]').forEach(input => {
+                input.checked = false;
+            });
+            
+            // Restore previous selections if any
+            if (userAnswers[question.id]) {
+                const answerInput = document.getElementById(`answer${userAnswers[question.id]}`);
+                if (answerInput) {
+                    answerInput.checked = true;
+                    answerInput.closest('.option').classList.add('selected');
+                }
+            }
+            
+            if (userCertainties[question.id]) {
+                const certaintyInput = document.querySelector(`input[name="certainty"][value="${userCertainties[question.id]}"]`);
+                if (certaintyInput) {
+                    certaintyInput.checked = true;
+                }
+            }
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            // Add event listeners
+            addSelectionListeners();
+        }
+
+        // Select answer
+        function selectAnswer(letter) {
+            // Remove previous selection styling
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selection styling
+            const selectedOption = document.querySelector(`input[name="answer"][value="${letter}"]`);
+            if (selectedOption) {
+                selectedOption.closest('.option').classList.add('selected');
+                selectedOption.checked = true;
+            }
+            
+            // Store the answer
+            userAnswers[questions[currentQuestion].id] = letter;
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+        }
+
+        // Add selection listeners
+        function addSelectionListeners() {
+            // Answer selection listeners
+            document.querySelectorAll('input[name="answer"]').forEach(input => {
+                input.addEventListener('change', () => {
+                    if (input.checked) {
+                        selectAnswer(input.value);
+                    }
+                });
+            });
+            
+            // Certainty selection listeners
+            document.querySelectorAll('input[name="certainty"]').forEach(input => {
+                input.addEventListener('change', () => {
+                    if (input.checked) {
+                        userCertainties[questions[currentQuestion].id] = parseInt(input.value);
+                        updateNavigationButtons();
+                    }
+                });
+            });
+        }
+
+        // Update navigation buttons
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Enable/disable previous button
+            prevBtn.disabled = currentQuestion === 0;
+            
+            // Check if both answer and certainty are selected
+            const hasAnswer = userAnswers[questions[currentQuestion].id];
+            const hasCertainty = userCertainties[questions[currentQuestion].id];
+            const canProceed = hasAnswer && hasCertainty;
+            
+            if (currentQuestion === questions.length - 1) {
+                // Last question
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+                submitBtn.disabled = !canProceed;
+            } else {
+                // Not last question
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+                nextBtn.disabled = !canProceed;
+            }
+        }
+
+        // Calculate comprehensive results
+        function calculateResults() {
+            let correctAnswers = 0;
+            let incorrectAnswers = 0;
+            let certaintyCount = { 100: 0, 75: 0, 50: 0, 25: 0, 0: 0 };
+            let overestimationCount = { 100: 0, 75: 0, 50: 0, 25: 0, 0: 0 };
+            let underestimationCount = { 100: 0, 75: 0, 50: 0, 25: 0, 0: 0 };
+            
+            questions.forEach(question => {
+                const userAnswer = userAnswers[question.id];
+                const certainty = userCertainties[question.id] || 0;
+                const isCorrect = userAnswer === question.correct;
+                
+                // Count correct/incorrect
+                if (isCorrect) {
+                    correctAnswers++;
+                    // Count underestimation (correct answers with low certainty)
+                    if (certainty <= 75) {
+                        underestimationCount[certainty]++;
+                    }
+                } else {
+                    incorrectAnswers++;
+                    // Count overestimation (incorrect answers with high certainty)
+                    if (certainty >= 25) {
+                        overestimationCount[certainty]++;
+                    }
+                }
+                
+                // Count overall certainty levels
+                certaintyCount[certainty]++;
+            });
+            
+            const totalQuestions = questions.length;
+            
+            // Calculate Certainty Index (CI)
+            const certaintyScoredTotal = 
+                certaintyCount[100] * 1.0 +
+                certaintyCount[75] * 0.75 +
+                certaintyCount[50] * 0.50 +
+                certaintyCount[25] * 0.25 +
+                certaintyCount[0] * 0;
+            const certaintyIndex = (certaintyScoredTotal / totalQuestions) * 100;
+            
+            // Calculate Overestimation Index (OI)
+            const overestimationScore = 
+                4 * overestimationCount[100] +
+                3 * overestimationCount[75] +
+                2 * overestimationCount[50] +
+                1 * overestimationCount[25];
+            const overestimationIndex = (overestimationScore / (totalQuestions * 4)) * 100;
+            
+            // Calculate Underestimation Index (UI)
+            const underestimationScore = 
+                4 * underestimationCount[0] +
+                3 * underestimationCount[25] +
+                2 * underestimationCount[50] +
+                1 * underestimationCount[75];
+            const underestimationIndex = (underestimationScore / (totalQuestions * 4)) * 100;
+            
+            // Calculate percentages
+            const correctPercentage = (correctAnswers / totalQuestions) * 100;
+            const incorrectPercentage = (incorrectAnswers / totalQuestions) * 100;
+            
+            return {
+                correctAnswers,
+                incorrectAnswers,
+                totalQuestions,
+                correctPercentage: Math.round(correctPercentage * 10) / 10,
+                incorrectPercentage: Math.round(incorrectPercentage * 10) / 10,
+                certaintyIndex: Math.round(certaintyIndex * 10) / 10,
+                overestimationIndex: Math.round(overestimationIndex * 10) / 10,
+                underestimationIndex: Math.round(underestimationIndex * 10) / 10,
+                certaintyCount,
+                overestimationCount,
+                underestimationCount
+            };
+        }
+
+        // Calculate and show results
+        function calculateAndShowResults() {
+            const results = calculateResults();
+            
+            // Populate summary metrics
+            const summaryContainer = document.getElementById('summary-metrics');
+            summaryContainer.innerHTML = `
+                <div class="metric-card">
+                    <span class="metric-value">${results.correctPercentage}%</span>
+                    <span class="metric-label">Correct Responses</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">${results.incorrectPercentage}%</span>
+                    <span class="metric-label">Incorrect Responses</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">${results.certaintyIndex}%</span>
+                    <span class="metric-label">Certainty Index</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">${results.overestimationIndex}%</span>
+                    <span class="metric-label">Overestimation Index</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value">${results.underestimationIndex}%</span>
+                    <span class="metric-label">Underestimation Index</span>
+                </div>
+            `;
+            
+            // Create radar chart
+            createRadarChart(results);
+            
+            // Generate interpretation
+            generateInterpretation(results);
+            
+            // Generate detailed results
+            generateDetailedResults();
+        }
+
+        // Create radar chart
+        function createRadarChart(results) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            
+            if (radarChart) {
+                radarChart.destroy();
+            }
+            
+            const chartColors = ['#1FB8CD', '#FFC185', '#B4413C', '#ECEBD5', '#5D878F'];
+            
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Certainty Index',
+                        'Overestimation Index', 
+                        'Underestimation Index',
+                        'Correct Responses',
+                        'Incorrect Responses'
+                    ],
+                    datasets: [{
+                        label: 'Performance Profile',
+                        data: [
+                            results.certaintyIndex,
+                            results.overestimationIndex,
+                            results.underestimationIndex,
+                            results.correctPercentage,
+                            results.incorrectPercentage
+                        ],
+                        backgroundColor: 'rgba(30, 58, 138, 0.2)',
+                        borderColor: 'rgba(30, 58, 138, 1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#d97706',
+                        pointBorderColor: '#d97706',
+                        pointBorderWidth: 2,
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Metacognitive Performance Analysis',
+                            font: {
+                                size: 18,
+                                weight: 'bold'
+                            },
+                            color: '#1e3a8a'
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            min: 0,
+                            ticks: {
+                                stepSize: 20,
+                                font: {
+                                    size: 12
+                                }
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                color: '#374151'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Generate interpretation
+        function generateInterpretation(results) {
+            const interpretationContainer = document.getElementById('interpretation-content');
+            
+            let interpretations = [];
+            
+            // Accuracy interpretation
+            if (results.correctPercentage >= 80) {
+                interpretations.push({
+                    title: "Excellent Knowledge Base",
+                    text: `Your accuracy of ${results.correctPercentage}% demonstrates strong mastery of gastric physiology concepts.`
+                });
+            } else if (results.correctPercentage >= 60) {
+                interpretations.push({
+                    title: "Good Knowledge Foundation",
+                    text: `Your accuracy of ${results.correctPercentage}% shows solid understanding with room for improvement in specific areas.`
+                });
+            } else {
+                interpretations.push({
+                    title: "Knowledge Gaps Identified",
+                    text: `Your accuracy of ${results.correctPercentage}% suggests significant areas for further study and review.`
+                });
+            }
+            
+            // Certainty interpretation
+            if (results.certaintyIndex >= 75) {
+                interpretations.push({
+                    title: "High Confidence Profile",
+                    text: `Your Certainty Index of ${results.certaintyIndex}% indicates strong confidence in your responses.`
+                });
+            } else if (results.certaintyIndex >= 50) {
+                interpretations.push({
+                    title: "Moderate Confidence Profile",
+                    text: `Your Certainty Index of ${results.certaintyIndex}% suggests appropriate cautious confidence.`
+                });
+            } else {
+                interpretations.push({
+                    title: "Conservative Confidence Profile",
+                    text: `Your Certainty Index of ${results.certaintyIndex}% indicates relatively low confidence levels.`
+                });
+            }
+            
+            // Overestimation interpretation
+            if (results.overestimationIndex > 25) {
+                interpretations.push({
+                    title: "Overconfidence Concern",
+                    text: `Your Overestimation Index of ${results.overestimationIndex}% suggests tendency toward overconfidence on incorrect responses.`
+                });
+            } else if (results.overestimationIndex > 0) {
+                interpretations.push({
+                    title: "Mild Overconfidence",
+                    text: `Your Overestimation Index of ${results.overestimationIndex}% shows some instances of misplaced confidence.`
+                });
+            } else {
+                interpretations.push({
+                    title: "Well-Calibrated Confidence",
+                    text: `Your Overestimation Index of ${results.overestimationIndex}% indicates good metacognitive accuracy.`
+                });
+            }
+            
+            // Underestimation interpretation
+            if (results.underestimationIndex > 25) {
+                interpretations.push({
+                    title: "Significant Underconfidence",
+                    text: `Your Underestimation Index of ${results.underestimationIndex}% suggests excessive caution on correct responses.`
+                });
+            } else if (results.underestimationIndex > 0) {
+                interpretations.push({
+                    title: "Modest Underconfidence",
+                    text: `Your Underestimation Index of ${results.underestimationIndex}% shows some tendency toward underconfidence.`
+                });
+            } else {
+                interpretations.push({
+                    title: "Appropriate Confidence",
+                    text: `Your Underestimation Index of ${results.underestimationIndex}% indicates well-calibrated confidence on correct responses.`
+                });
+            }
+            
+            // Generate HTML
+            interpretationContainer.innerHTML = `
+                <div class="interpretation-grid">
+                    ${interpretations.map(item => `
+                        <div class="interpretation-item">
+                            <div class="interpretation-title">${item.title}</div>
+                            <div>${item.text}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div style="margin-top: var(--space-32); padding: var(--space-20); background: var(--color-surface); border-radius: var(--radius-base); border-left: 4px solid var(--color-navy);">
+                    <h4 style="color: var(--color-navy); margin-bottom: var(--space-12);">Clinical Recommendations</h4>
+                    <p>Based on your metacognitive profile, consider focusing on:</p>
+                    <ul>
+                        ${results.correctPercentage < 70 ? '<li>Reviewing fundamental gastric physiology concepts</li>' : ''}
+                        ${results.overestimationIndex > 20 ? '<li>Developing more conservative confidence assessment strategies</li>' : ''}
+                        ${results.underestimationIndex > 20 ? '<li>Building confidence in areas of demonstrated competence</li>' : ''}
+                        <li>Continued practice with metacognitive self-assessment</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // Generate detailed results
+        function generateDetailedResults() {
+            const detailedContainer = document.getElementById('detailed-results-content');
+            
+            let html = '';
+            questions.forEach((question, index) => {
+                const userAnswer = userAnswers[question.id];
+                const userCertainty = userCertainties[question.id] || 0;
+                const isCorrect = userAnswer === question.correct;
+                
+                html += `
+                    <div class="result-item ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div class="result-header">
+                            <div class="result-question">Question ${index + 1}: ${question.topic}</div>
+                            <div class="result-status">
+                                <div class="result-icon ${isCorrect ? 'correct' : 'incorrect'}">
+                                    ${isCorrect ? '✓' : '✗'}
+                                </div>
+                                <span class="status ${isCorrect ? 'status--success' : 'status--error'}">
+                                    ${isCorrect ? 'Correct' : 'Incorrect'}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="result-detail">
+                                <span class="result-detail-label">Your answer:</span>
+                                <span class="result-detail-value">${userAnswer}. ${question.options[userAnswer]}</span>
+                            </div>
+                            <div class="result-detail">
+                                <span class="result-detail-label">Correct answer:</span>
+                                <span class="result-detail-value">${question.correct}. ${question.options[question.correct]}</span>
+                            </div>
+                            <div class="result-detail">
+                                <span class="result-detail-label">Your confidence:</span>
+                                <span class="result-detail-value">${userCertainty}%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-explanation">
+                            <div class="result-explanation-title">Clinical Explanation:</div>
+                            <div class="result-explanation-text">${question.explanation}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            detailedContainer.innerHTML = html;
+        }
+
+        // Download report function
+        window.downloadReport = function() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'gastric-physiology-assessment-report.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            showScreen('intro-screen');
+        });
+    </script>
+</body>
+</html>
